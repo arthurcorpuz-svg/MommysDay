@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mommy's Day</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap');
+
+  :root {
+    --warm: #FDF6EE;
+    --cream: #F5EBD8;
+    --rose: #C4796A;
+    --rose-light: #F2DDD9;
+    --gold: #B8860B;
+    --green: #4A7C59;
+    --green-light: #D6EAD8;
+    --blue: #4A6FA5;
+    --blue-light: #D6E4F5;
+    --text: #2C2416;
+    --muted: #7A6A55;
+    --border: #E8D9C5;
+    --shadow: rgba(44,36,22,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--warm);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .header {
+    background: linear-gradient(135deg, #7C3D2E 0%, #A0522D 50%, #B8860B 100%);
+    padding: 20px 24px 16px;
+    text-align: center;
+    position: relative;
+  }
+  .header-greeting {
+    font-family: 'Lora', serif;
+    font-size: 28px;
+    color: #FFF8F0;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .header-sub {
+    font-size: 14px;
+    color: rgba(255,248,240,0.75);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+  .time-display {
+    font-size: 13px;
+    color: rgba(255,248,240,0.65);
+    margin-top: 6px;
+  }
+
+  /* SCHEDULE STRIP */
+  .schedule-strip {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    gap: 0;
+  }
+  .schedule-tab {
+    flex: 1;
+    max-width: 180px;
+    padding: 14px 12px;
+    text-align: center;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .schedule-tab.active {
+    border-bottom-color: var(--rose);
+    color: var(--rose);
+    background: var(--warm);
+  }
+  .schedule-tab .tab-icon { font-size: 20px; display: block; margin-bottom: 3px; }
+  .schedule-tab .tab-time { font-size: 11px; color: var(--muted); margin-top: 1px; }
+
+  /* MAIN */
+  .main { padding: 20px 16px 40px; max-width: 700px; margin: 0 auto; }
+
+  /* BLOCK LABEL */
+  .block-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ACTIVITY CARDS */
+  .activities-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .card {
+    background: white;
+    border-radius: 16px;
+    padding: 18px 16px;
+    border: 1.5px solid var(--border);
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px var(--shadow);
+    position: relative;
+    overflow: hidden;
+  }
+  .card:active { transform: scale(0.97); }
+  .card.with-partner::after {
+    content: '👥 with caregiver';
+    font-size: 10px;
+    color: var(--muted);
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+  }
+  .card.solo::after {
+    content: '🧘 solo ok';
+    font-size: 10px;
+    color: var(--green);
+    position: absolute;
+    bottom: 10px;
+    right: 12px;
+  }
+  .card-accent {
+    width: 40px;
+    height: 4px;
+    border-radius: 2px;
+    margin-bottom: 12px;
+  }
+  .card-icon { font-size: 32px; margin-bottom: 8px; display: block; }
+  .card-title {
+    font-family: 'Lora', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+    line-height: 1.3;
+  }
+  .card-desc {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+    padding-bottom: 18px;
+  }
+  .card-duration {
+    font-size: 11px;
+    font-weight: 600;
+    color: white;
+    background: var(--muted);
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-top: 6px;
+  }
+
+  /* COLOR VARIANTS */
+  .card-rose { border-color: #E8C5C0; }
+  .card-rose .card-accent { background: var(--rose); }
+  .card-rose .card-duration { background: var(--rose); }
+
+  .card-green { border-color: #B8D8BE; }
+  .card-green .card-accent { background: var(--green); }
+  .card-green .card-duration { background: var(--green); }
+
+  .card-blue { border-color: #B8CCE8; }
+  .card-blue .card-accent { background: var(--blue); }
+  .card-blue .card-duration { background: var(--blue); }
+
+  .card-gold { border-color: #E0CCA0; }
+  .card-gold .card-accent { background: var(--gold); }
+  .card-gold .card-duration { background: var(--gold); }
+
+  /* SECTION TITLE */
+  .section-title {
+    font-family: 'Lora', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text);
+    margin: 24px 0 12px;
+  }
+
+  /* LINKS SECTION */
+  .links-section { margin-bottom: 28px; }
+  .link-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: var(--text);
+    box-shadow: 0 1px 4px var(--shadow);
+    transition: all 0.2s;
+  }
+  .link-row:active { transform: scale(0.98); background: var(--cream); }
+  .link-icon { font-size: 24px; flex-shrink: 0; }
+  .link-text { flex: 1; }
+  .link-title { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+  .link-sub { font-size: 12px; color: var(--muted); }
+  .link-arrow { color: var(--muted); font-size: 18px; }
+
+  /* MODAL OVERLAY */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(44,36,22,0.55);
+    z-index: 100;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--warm);
+    border-radius: 24px 24px 0 0;
+    width: 100%;
+    max-width: 700px;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 28px 24px 40px;
+    animation: slideUp 0.3s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .modal-handle {
+    width: 40px; height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin: 0 auto 20px;
+  }
+  .modal-title {
+    font-family: 'Lora', serif;
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .modal-sub { font-size: 13px; color: var(--muted); margin-bottom: 20px; }
+  .modal-close {
+    position: absolute;
+    top: 20px; right: 20px;
+    background: var(--cream);
+    border: none;
+    border-radius: 50%;
+    width: 36px; height: 36px;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ACTIVITY CONTENT */
+  .activity-content { line-height: 1.7; }
+  .activity-step {
+    background: white;
+    border-radius: 12px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border-left: 4px solid var(--rose);
+    font-size: 15px;
+  }
+  .activity-step.green { border-left-color: var(--green); }
+  .activity-step.blue { border-left-color: var(--blue); }
+  .activity-step.gold { border-left-color: var(--gold); }
+  .step-num { font-weight: 700; color: var(--rose); margin-right: 6px; }
+  .step-num.green { color: var(--green); }
+  .step-num.blue { color: var(--blue); }
+  .step-num.gold { color: var(--gold); }
+
+  .timer-bar {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px 0;
+    text-align: center;
+  }
+  .timer-display {
+    font-family: 'Lora', serif;
+    font-size: 42px;
+    font-weight: 600;
+    color: var(--rose);
+    letter-spacing: 2px;
+  }
+  .timer-label { font-size: 12px; color: var(--muted); margin-top: 4px; }
+  .timer-btn {
+    background: var(--rose);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 10px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: opacity 0.2s;
+  }
+  .timer-btn:active { opacity: 0.8; }
+  .timer-btn.green { background: var(--green); }
+  .timer-btn.blue { background: var(--blue); }
+  .timer-btn.gold { background: var(--gold); }
+
+  /* CROSSWORD */
+  .crossword-grid {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    gap: 2px;
+    margin: 16px 0;
+    max-width: 340px;
+  }
+  .cw-cell {
+    aspect-ratio: 1;
+    background: white;
+    border: 1px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+    text-transform: uppercase;
+  }
+  .cw-cell.black { background: var(--text); border-color: var(--text); cursor: default; }
+  .cw-cell.selected { background: var(--blue-light); border-color: var(--blue); }
+  .cw-cell.correct { background: var(--green-light); }
+  .cw-num {
+    position: absolute;
+    top: 1px; left: 2px;
+    font-size: 7px;
+    font-weight: 700;
+    color: var(--muted);
+  }
+  .cw-clues { margin-top: 12px; }
+  .clue-group { margin-bottom: 14px; }
+  .clue-group-title { font-weight: 700; font-size: 13px; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); }
+  .clue-item { font-size: 14px; margin-bottom: 4px; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+  .clue-item:hover { background: var(--cream); }
+  .clue-item.active { background: var(--blue-light); }
+  .cw-input {
+    border: 2px solid var(--blue);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 18px;
+    width: 100%;
+    margin-top: 10px;
+    font-family: 'Inter', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    outline: none;
+    text-align: center;
+  }
+
+  /* NEWS CARD */
+  .news-item {
+    background: white;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 10px;
+    border: 1.5px solid var(--border);
+  }
+  .news-tag {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+  .news-headline { font-family: 'Lora', serif; font-size: 16px; margin-bottom: 6px; line-height: 1.4; }
+  .news-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  /* STORY PROMPT */
+  .story-card {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1.5px solid var(--border);
+    text-align: center;
+    margin-bottom: 12px;
+  }
+  .story-question {
+    font-family: 'Lora', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+  .story-hint { font-size: 13px; color: var(--muted); }
+  .next-btn {
+    background: var(--rose);
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 12px 32px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 14px;
+    display: block;
+    width: 100%;
+    transition: opacity 0.2s;
+  }
+  .next-btn:active { opacity: 0.8; }
+  .next-btn.green { background: var(--green); }
+
+  /* BREATHING */
+  .breathing-circle-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+  }
+  .breathing-circle {
+    width: 140px; height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #C4796A55, #C4796A22);
+    border: 3px solid var(--rose);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Lora', serif;
+    font-size: 18px;
+    color: var(--rose);
+    font-weight: 600;
+    transition: transform 1s ease;
+    margin-bottom: 16px;
+  }
+  .breathing-circle.expand { transform: scale(1.35); }
+  .breathing-circle.hold { transform: scale(1.35); border-color: var(--gold); color: var(--gold); }
+  .breathing-circle.shrink { transform: scale(1); }
+  .breathing-label { font-size: 14px; color: var(--muted); }
+
+  /* BINGO CARD */
+  .bingo-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 4px;
+    margin: 12px 0;
+  }
+  .bingo-header-cell {
+    background: var(--rose);
+    color: white;
+    font-weight: 700;
+    font-size: 18px;
+    text-align: center;
+    padding: 10px 4px;
+    border-radius: 6px;
+  }
+  .bingo-cell {
+    background: white;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .bingo-cell.marked {
+    background: var(--rose-light);
+    border-color: var(--rose);
+    color: var(--rose);
+  }
+  .bingo-cell.free {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .bingo-win {
+    background: var(--green-light);
+    border: 2px solid var(--green);
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    display: none;
+    margin-top: 10px;
+  }
+  .bingo-win.show { display: block; }
+  .bingo-win-text { font-family: 'Lora', serif; font-size: 20px; color: var(--green); }
+
+  /* KARAOKE */
+  .song-list-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    background: white;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    margin-bottom: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.2s;
+  }
+  .song-list-item:active { background: var(--rose-light); border-color: var(--rose); }
+  .song-icon { font-size: 22px; }
+  .song-info { flex: 1; }
+  .song-title { font-weight: 600; font-size: 15px; }
+  .song-artist { font-size: 12px; color: var(--muted); }
+  .song-arrow { color: var(--muted); }
+
+  /* SCHEDULE VIEW */
+  .schedule-block {
+    margin-bottom: 24px;
+  }
+  .schedule-time-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .schedule-item {
+    display: flex;
+    gap: 14px;
+    background: white;
+    border-radius: 14px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    border: 1.5px solid var(--border);
+    box-shadow: 0 1px 4px var(--shadow);
+  }
+  .schedule-time {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--rose);
+    min-width: 50px;
+    padding-top: 2px;
+  }
+  .schedule-detail { flex: 1; }
+  .schedule-name { font-weight: 600; font-size: 15px; margin-bottom: 2px; }
+  .schedule-note { font-size: 12px; color: var(--muted); }
+  .schedule-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 20px;
+    align-self: flex-start;
+  }
+  .badge-rose { background: var(--rose-light); color: var(--rose); }
+  .badge-green { background: var(--green-light); color: var(--green); }
+  .badge-blue { background: var(--blue-light); color: var(--blue); }
+  .badge-gold { background: #FFF3CC; color: var(--gold); }
+
+  /* TABS */
+  .section-tabs { display: none; }
+  .section-tabs.active { display: block; }
+
+  /* BOTTOM NAV */
+  .bottom-nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: white;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    padding: 8px 0 12px;
+    z-index: 50;
+  }
+  .nav-btn {
+    flex: 1;
+    max-width: 100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 10px;
+    transition: background 0.15s;
+    color: var(--muted);
+    font-size: 11px;
+  }
+  .nav-btn.active { color: var(--rose); }
+  .nav-btn .nav-icon { font-size: 22px; }
+
+  .content-section { display: none; padding-bottom: 80px; }
+  .content-section.active { display: block; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-greeting">Good morning, Mommy 🌸</div>
+  <div class="header-sub">Let's have a good day today</div>
+  <div class="time-display" id="timeDisplay"></div>
+</div>
+
+<!-- BOTTOM NAV -->
+<div class="bottom-nav">
+  <button class="nav-btn active" onclick="showSection('today')">
+    <span class="nav-icon">☀️</span>Today
+  </button>
+  <button class="nav-btn" onclick="showSection('activities')">
+    <span class="nav-icon">🎯</span>Activities
+  </button>
+  <button class="nav-btn" onclick="showSection('watch')">
+    <span class="nav-icon">📺</span>Watch
+  </button>
+  <button class="nav-btn" onclick="showSection('schedule')">
+    <span class="nav-icon">📋</span>Schedule
+  </button>
+</div>
+
+<!-- TODAY SECTION -->
+<div class="content-section active" id="section-today">
+  <div class="main">
+    <div class="block-label">Morning Activities · 9:00 – 11:00 AM</div>
+    <div class="activities-grid">
+      <div class="card card-rose with-partner" onclick="openActivity('storytelling')">
+        <div class="card-accent"></div>
+        <span class="card-icon">💬</span>
+        <div class="card-title">Story Time</div>
+        <div class="card-desc">Share a memory from the old days</div>
+        <span class="card-duration">10 min</span>
+      </div>
+      <div class="card card-blue with-partner" onclick="openActivity('news')">
+        <div class="card-accent"></div>
+        <span class="card-icon">🌍</span>
+        <div class="card-title">Good News</div>
+        <div class="card-desc">Happy stories from around the world</div>
+        <span class="card-duration">10 min</span>
+      </div>
+      <div class="card card-green solo" onclick="openActivity('breathing')">
+        <div class="card-accent"></div>
+        <span class="card-icon">🌬️</span>
+        <div class="card-title">Breathing</div>
+        <div class="card-desc">Gentle lung exercise with guidance</div>
+        <span class="card-duration">5 min</span>
+      </div>
+      <div class="card card-gold with-partner" onclick="openActivity('crossword')">
+        <div class="card-accent"></div>
+        <span class="card-icon">🧩</span>
+        <div class="card-title">Crossword</div>
+        <div class="card-desc">Easy English word puzzle</div>
+        <span class="card-duration">10 min</span>
+      </div>
+    </div>
+
+    <div class="block-label">Afternoon Activities · 3:00 – 5:00 PM</div>
+    <div class="activities-grid">
+      <div class="card card-rose with-partner" onclick="openActivity('bingo')">
+        <div class="card-accent"></div>
+        <span class="card-icon">🎱</span>
+        <div class="card-title">Bingo</div>
+        <div class="card-desc">Classic bingo with the caregiver</div>
+        <span class="card-duration">10 min</span>
+      </div>
+      <div class="card card-green with-partner" onclick="openActivity('karaoke')">
+        <div class="card-accent"></div>
+        <span class="card-icon">🎤</span>
+        <div class="card-title">Karaoke</div>
+        <div class="card-desc">Favorite OPM songs — good for the lungs!</div>
+        <span class="card-duration">10 min</span>
+      </div>
+      <div class="card card-blue solo" onclick="openActivity('picture')">
+        <div class="card-accent"></div>
+        <span class="card-icon">🖼️</span>
+        <div class="card-title">Picture Quiz</div>
+        <div class="card-desc">Guess the animal, place, or food</div>
+        <span class="card-duration">5–10 min</span>
+      </div>
+      <div class="card card-gold with-partner" onclick="openActivity('prayer')">
+        <div class="card-accent"></div>
+        <span class="card-icon">🙏</span>
+        <div class="card-title">Prayer Time</div>
+        <div class="card-desc">Evening novena and reflection</div>
+        <span class="card-duration">10 min</span>
+      </div>
+    </div>
+
+    <div class="section-title">Websites for Mommy</div>
+    <div class="links-section">
+      <a href="https://www.goodgoodgood.co/" target="_blank" class="link-row">
+        <span class="link-icon">🌟</span>
+        <div class="link-text">
+          <div class="link-title">Good Good Good</div>
+          <div class="link-sub">Only positive and uplifting news stories</div>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a href="https://www.youtube.com/@GMANetwork" target="_blank" class="link-row">
+        <span class="link-icon">📺</span>
+        <div class="link-text">
+          <div class="link-title">GMA Network YouTube</div>
+          <div class="link-sub">Full episodes of teleserye favorites</div>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a href="https://www.youtube.com/@ABSCBNEntertainment" target="_blank" class="link-row">
+        <span class="link-icon">📺</span>
+        <div class="link-text">
+          <div class="link-title">ABS-CBN Entertainment</div>
+          <div class="link-sub">Kapamilya shows, clips, and full episodes</div>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a href="https://www.youtube.com/results?search_query=opm+karaoke+classic" target="_blank" class="link-row">
+        <span class="link-icon">🎤</span>
+        <div class="link-text">
+          <div class="link-title">OPM Karaoke Classics</div>
+          <div class="link-sub">Sing along to classic Filipino songs</div>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a href="https://www.aarp.org/games/" target="_blank" class="link-row">
+        <span class="link-icon">🎮</span>
+        <div class="link-text">
+          <div class="link-title">AARP Games</div>
+          <div class="link-sub">Free Mahjongg, Solitaire, Crossword, Word games — tablet-friendly</div>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a href="https://mariasplace.com/body-mind-activities/" target="_blank" class="link-row">
+        <span class="link-icon">🌸</span>
+        <div class="link-text">
+          <div class="link-title">Maria's Place — Mind Activities</div>
+          <div class="link-sub">Word games, quizzes, memory games, guided meditations — caregiver-friendly</div>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a href="https://mariasplace.com/creative-activities-2/" target="_blank" class="link-row">
+        <span class="link-icon">🎨</span>
+        <div class="link-text">
+          <div class="link-title">Maria's Place — Creative Activities</div>
+          <div class="link-sub">Coloring pages, crafts, spot-the-difference — dementia-friendly</div>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a href="https://seniorplanet.org/explore/" target="_blank" class="link-row">
+        <span class="link-icon">🌐</span>
+        <div class="link-text">
+          <div class="link-title">Senior Planet — Articles & Activities</div>
+          <div class="link-sub">Health, wellness, and lifestyle reads for older adults — no login needed</div>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a href="https://www.aarp.org/games/easy-crossword/" target="_blank" class="link-row">
+        <span class="link-icon">🧩</span>
+        <div class="link-text">
+          <div class="link-title">Easy Crossword (AARP)</div>
+          <div class="link-sub">Simple English crossword puzzles</div>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+      <a href="https://www.youtube.com/results?search_query=online+bingo+caller" target="_blank" class="link-row">
+        <span class="link-icon">🎱</span>
+        <div class="link-text">
+          <div class="link-title">Bingo Caller</div>
+          <div class="link-sub">Live bingo number caller on YouTube</div>
+        </div>
+        <span class="link-arrow">›</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ACTIVITIES SECTION -->
+<div class="content-section" id="section-activities">
+  <div class="main">
+    <div class="block-label">All Activities</div>
+    <div class="activities-grid">
+      <div class="card card-rose with-partner" onclick="openActivity('storytelling')">
+        <div class="card-accent"></div>
+        <span class="card-icon">💬</span>
+        <div class="card-title">Story Time</div>
+        <div class="card-desc">Share a memory from the old days</div>
+        <span class="card-duration">10 min</span>
+      </div>
+      <div class="card card-gold with-partner" onclick="openActivity('crossword')">
+        <div class="card-accent"></div>
+        <span class="card-icon">🧩</span>
+        <div class="card-title">Crossword</div>
+        <div class="card-desc">Easy English word puzzle</div>
+        <span class="card-duration">10 min</span>
+      </div>
+      <div class="card card-green solo" onclick="openActivity('breathing')">
+        <div class="card-accent"></div>
+        <span class="card-icon">🌬️</span>
+        <div class="card-title">Breathing</div>
+        <div class="card-desc">Gentle lung exercise</div>
+        <span class="card-duration">5 min</span>
+      </div>
+      <div class="card card-blue with-partner" onclick="openActivity('news')">
+        <div class="card-accent"></div>
+        <span class="card-icon">🌍</span>
+        <div class="card-title">Good News</div>
+        <div class="card-desc">Happy stories</div>
+        <span class="card-duration">10 min</span>
+      </div>
+      <div class="card card-rose with-partner" onclick="openActivity('bingo')">
+        <div class="card-accent"></div>
+        <span class="card-icon">🎱</span>
+        <div class="card-title">Bingo</div>
+        <div class="card-desc">Classic bingo game</div>
+        <span class="card-duration">10 min</span>
+      </div>
+      <div class="card card-green with-partner" onclick="openActivity('karaoke')">
+        <div class="card-accent"></div>
+        <span class="card-icon">🎤</span>
+        <div class="card-title">Karaoke</div>
+        <div class="card-desc">Sing your favorites</div>
+        <span class="card-duration">10 min</span>
+      </div>
+      <div class="card card-blue solo" onclick="openActivity('picture')">
+        <div class="card-accent"></div>
+        <span class="card-icon">🖼️</span>
+        <div class="card-title">Picture Quiz</div>
+        <div class="card-desc">Guess what you see</div>
+        <span class="card-duration">5–10 min</span>
+      </div>
+      <div class="card card-gold with-partner" onclick="openActivity('prayer')">
+        <div class="card-accent"></div>
+        <span class="card-icon">🙏</span>
+        <div class="card-title">Prayer Time</div>
+        <div class="card-desc">Novena and reflection</div>
+        <span class="card-duration">10 min</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- WATCH SECTION -->
+<div class="content-section" id="section-watch">
+  <div class="main">
+    <div class="block-label">Teleserye &amp; Shows</div>
+    <a href="https://www.youtube.com/@GMANetwork" target="_blank" class="link-row">
+      <span class="link-icon">📺</span>
+      <div class="link-text">
+        <div class="link-title">GMA Network</div>
+        <div class="link-sub">Kapuso teleseryes — full episodes</div>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+    <a href="https://www.youtube.com/@ABSCBNEntertainment" target="_blank" class="link-row">
+      <span class="link-icon">📺</span>
+      <div class="link-text">
+        <div class="link-title">ABS-CBN Entertainment</div>
+        <div class="link-sub">Kapamilya shows and highlights</div>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=pinoy+classic+movies" target="_blank" class="link-row">
+      <span class="link-icon">🎬</span>
+      <div class="link-text">
+        <div class="link-title">Classic Pinoy Movies</div>
+        <div class="link-sub">Old Filipino films from the 70s–90s</div>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <div class="block-label" style="margin-top:24px">Music &amp; Sing-Along</div>
+    <a href="https://www.youtube.com/results?search_query=opm+classic+songs+70s+80s+90s" target="_blank" class="link-row">
+      <span class="link-icon">🎵</span>
+      <div class="link-text">
+        <div class="link-title">OPM Classics Playlist</div>
+        <div class="link-sub">70s, 80s, 90s Filipino hits</div>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=opm+karaoke+with+lyrics" target="_blank" class="link-row">
+      <span class="link-icon">🎤</span>
+      <div class="link-text">
+        <div class="link-title">OPM Karaoke with Lyrics</div>
+        <div class="link-sub">Sing along — great for the lungs!</div>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+    <a href="https://www.youtube.com/results?search_query=tagalog+christian+worship+songs" target="_blank" class="link-row">
+      <span class="link-icon">✝️</span>
+      <div class="link-text">
+        <div class="link-title">Tagalog Worship Songs</div>
+        <div class="link-sub">Hymns and praise music in Filipino</div>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <div class="block-label" style="margin-top:24px">Games & Brain Activities</div>
+    <a href="https://www.aarp.org/games/" target="_blank" class="link-row">
+      <span class="link-icon">🎮</span>
+      <div class="link-text">
+        <div class="link-title">AARP Games</div>
+        <div class="link-sub">Free Mahjongg, Solitaire, Crossword, Word games — great for tablet</div>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+    <a href="https://mariasplace.com/body-mind-activities/" target="_blank" class="link-row">
+      <span class="link-icon">🌸</span>
+      <div class="link-text">
+        <div class="link-title">Maria's Place — Mind Activities</div>
+        <div class="link-sub">Word games, trivia, memory games, guided meditations</div>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+    <a href="https://mariasplace.com/creative-activities-2/" target="_blank" class="link-row">
+      <span class="link-icon">🎨</span>
+      <div class="link-text">
+        <div class="link-title">Maria's Place — Creative Activities</div>
+        <div class="link-sub">Coloring, crafts, spot-the-difference — caregiver & dementia-friendly</div>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+    <a href="https://www.youtube.com/@mariasplace2302" target="_blank" class="link-row">
+      <span class="link-icon">▶️</span>
+      <div class="link-text">
+        <div class="link-title">Maria's Place on YouTube</div>
+        <div class="link-sub">Video quizzes, gentle exercises, scenic relaxation videos</div>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+    <a href="https://seniorplanet.org/explore/" target="_blank" class="link-row">
+      <span class="link-icon">🌐</span>
+      <div class="link-text">
+        <div class="link-title">Senior Planet</div>
+        <div class="link-sub">Uplifting articles on health, wellness, and lifestyle for older adults</div>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+
+    <div class="block-label" style="margin-top:24px">Uplifting &amp; Good News</div>
+    <a href="https://www.goodgoodgood.co/" target="_blank" class="link-row">
+      <span class="link-icon">🌟</span>
+      <div class="link-text">
+        <div class="link-title">Good Good Good</div>
+        <div class="link-sub">Only good news, every day</div>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+    <a href="https://www.positive.news/" target="_blank" class="link-row">
+      <span class="link-icon">☀️</span>
+      <div class="link-text">
+        <div class="link-title">Positive News</div>
+        <div class="link-sub">Solutions journalism — inspiring stories worldwide</div>
+      </div>
+      <span class="link-arrow">›</span>
+    </a>
+  </div>
+</div>
+
+<!-- SCHEDULE SECTION -->
+<div class="content-section" id="section-schedule">
+  <div class="main">
+    <div class="block-label">Mommy's Daily Schedule</div>
+
+    <div class="schedule-block">
+      <div class="schedule-time-label">☀️ Morning · 9:00 – 11:00 AM</div>
+      <div class="schedule-item">
+        <div class="schedule-time">9:00</div>
+        <div class="schedule-detail">
+          <div class="schedule-name">Breathing Exercise</div>
+          <div class="schedule-note">Gentle guided breathing — solo or with caregiver</div>
+        </div>
+        <span class="schedule-badge badge-green">5 min</span>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">9:10</div>
+        <div class="schedule-detail">
+          <div class="schedule-name">Good News</div>
+          <div class="schedule-note">Read 2–3 uplifting stories together</div>
+        </div>
+        <span class="schedule-badge badge-blue">10 min</span>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">9:25</div>
+        <div class="schedule-detail">
+          <div class="schedule-name">Story Time</div>
+          <div class="schedule-note">Share a memory or answer a question card</div>
+        </div>
+        <span class="schedule-badge badge-rose">10 min</span>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">9:40</div>
+        <div class="schedule-detail">
+          <div class="schedule-name">Crossword Puzzle</div>
+          <div class="schedule-note">Work on it together, caregiver helps</div>
+        </div>
+        <span class="schedule-badge badge-gold">10 min</span>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">10:00</div>
+        <div class="schedule-detail">
+          <div class="schedule-name">Watch / Rest</div>
+          <div class="schedule-note">Teleserye or music — wind down freely</div>
+        </div>
+        <span class="schedule-badge badge-blue">until 11</span>
+      </div>
+    </div>
+
+    <div class="schedule-block">
+      <div class="schedule-time-label">🌤️ Afternoon · 3:00 – 5:00 PM</div>
+      <div class="schedule-item">
+        <div class="schedule-time">3:00</div>
+        <div class="schedule-detail">
+          <div class="schedule-name">Picture Quiz</div>
+          <div class="schedule-note">Guess the animal, food, or place — fun solo warm-up</div>
+        </div>
+        <span class="schedule-badge badge-blue">5–10 min</span>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">3:15</div>
+        <div class="schedule-detail">
+          <div class="schedule-name">Bingo</div>
+          <div class="schedule-note">With caregiver — use YouTube bingo caller</div>
+        </div>
+        <span class="schedule-badge badge-rose">10 min</span>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">3:30</div>
+        <div class="schedule-detail">
+          <div class="schedule-name">Karaoke / Singing</div>
+          <div class="schedule-note">OPM classics — great for lung exercise</div>
+        </div>
+        <span class="schedule-badge badge-green">10 min</span>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">3:45</div>
+        <div class="schedule-detail">
+          <div class="schedule-name">Free Watch / Rest</div>
+          <div class="schedule-note">Teleserye or quiet time until dinner prep</div>
+        </div>
+        <span class="schedule-badge badge-blue">until 5</span>
+      </div>
+      <div class="schedule-item">
+        <div class="schedule-time">4:30</div>
+        <div class="schedule-detail">
+          <div class="schedule-name">Prayer Time</div>
+          <div class="schedule-note">Evening novena — wind down the day</div>
+        </div>
+        <span class="schedule-badge badge-gold">10 min</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODALS -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal(event)">
+  <div class="modal" id="modal-content" onclick="event.stopPropagation()">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script>
+// TIME DISPLAY
+function updateTime() {
+  const now = new Date();
+  const h = now.getHours(), m = now.getMinutes();
+  const ampm = h >= 12 ? 'PM' : 'AM';
+  const hour = h % 12 || 12;
+  const min = m.toString().padStart(2,'0');
+  const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('timeDisplay').textContent =
+    `${days[now.getDay()]}, ${months[now.getMonth()]} ${now.getDate()} · ${hour}:${min} ${ampm}`;
+
+  // Update greeting
+  const greet = document.querySelector('.header-greeting');
+  if (h < 12) greet.textContent = 'Good morning, Mommy 🌸';
+  else if (h < 18) greet.textContent = 'Good afternoon, Mommy ☀️';
+  else greet.textContent = 'Good evening, Mommy 🌙';
+}
+updateTime();
+setInterval(updateTime, 60000);
+
+// SECTION NAV
+function showSection(id) {
+  document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+
+// TIMER
+let timerInterval = null;
+function startTimer(seconds, btnId, displayId, color) {
+  let remaining = seconds;
+  const btn = document.getElementById(btnId);
+  const display = document.getElementById(displayId);
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; btn.textContent = 'Start Timer'; return; }
+  btn.textContent = 'Stop';
+  timerInterval = setInterval(() => {
+    remaining--;
+    const m = Math.floor(remaining/60).toString().padStart(2,'0');
+    const s = (remaining%60).toString().padStart(2,'0');
+    display.textContent = m + ':' + s;
+    if (remaining <= 0) {
+      clearInterval(timerInterval); timerInterval = null;
+      display.textContent = '✓ Done!';
+      btn.textContent = 'Start Again';
+    }
+  }, 1000);
+}
+
+// MODAL
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modal-overlay')) {
+    document.getElementById('modal-overlay').classList.remove('open');
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    stopBreathing();
+  }
+}
+
+// STORY PROMPTS
+const stories = [
+  { q: "What is your favorite dish to cook — and who taught you how to make it?", hint: "Caregiver: ask about the ingredients too!" },
+  { q: "Where did you grow up, and what was your neighborhood like as a child?", hint: "Let her close her eyes and picture it first." },
+  { q: "Tell me about your wedding day. What do you remember most?", hint: "Show her a photo if you have one nearby!" },
+  { q: "What song always reminds you of being young?", hint: "You can look it up and play it together after." },
+  { q: "What was the funniest thing one of your children ever did?", hint: "She might surprise you with a story you've never heard!" },
+  { q: "What was your favorite movie or teleserye growing up?", hint: "Ask her what she liked about the main character." },
+  { q: "What did you dream of becoming when you were a little girl?", hint: "No wrong answers — just listen and enjoy." },
+  { q: "What is something you are really proud of in your life?", hint: "Give her time — this one is worth a pause." },
+];
+let storyIdx = 0;
+function nextStory() {
+  storyIdx = (storyIdx + 1) % stories.length;
+  const s = stories[storyIdx];
+  document.getElementById('story-q').textContent = s.q;
+  document.getElementById('story-hint').textContent = s.hint;
+}
+
+// GOOD NEWS
+const news = [
+  { tag: "Animals 🐾", headline: "Rescued dog finds forever home after walking 500km with volunteers", body: "A stray dog in Romania followed a group of hikers for two weeks and ended up being adopted by one of them. He now lives in a warm house and is learning to play fetch." },
+  { tag: "Community 🤝", headline: "Small town in Nueva Ecija builds free library from recycled materials", body: "A retired teacher and her students built a community library using old wood and donated books. It now serves over 200 children every week." },
+  { tag: "Nature 🌿", headline: "Philippine coral reefs recovering faster than expected, scientists say", body: "New research shows coral coverage in the Tubbataha Reef has increased by 18% in the last three years, thanks to reduced fishing pressure and warmer-current shifts." },
+  { tag: "People ❤️", headline: "94-year-old lola from Cebu finally receives college diploma — 70 years late", body: "Remedios could not finish school after the war, but her family surprised her with a ceremony and a framed diploma. She said it was the best day of her life." },
+  { tag: "Children 🌈", headline: "Filipino boy wins international science competition with mangrove filter invention", body: "A 13-year-old from Bataan won a youth innovation award in Singapore for his simple water purifier made entirely from mangrove bark and coconut husks." },
+];
+let newsIdx = 0;
+function nextNews() {
+  newsIdx = (newsIdx + 1) % news.length;
+  renderNews();
+}
+function renderNews() {
+  const n = news[newsIdx];
+  document.getElementById('news-tag').textContent = n.tag;
+  document.getElementById('news-headline').textContent = n.headline;
+  document.getElementById('news-body').textContent = n.body;
+}
+
+// BREATHING
+let breathInterval = null;
+const breathPhases = [
+  { label: 'Breathe In', cls: 'expand', dur: 4000 },
+  { label: 'Hold', cls: 'hold', dur: 3000 },
+  { label: 'Breathe Out', cls: 'shrink', dur: 4000 },
+  { label: 'Rest', cls: '', dur: 2000 },
+];
+let breathPhase = 0, breathCount = 0;
+function runBreath() {
+  const circle = document.getElementById('breath-circle');
+  const label = document.getElementById('breath-label');
+  if (!circle) return;
+  const phase = breathPhases[breathPhase];
+  circle.className = 'breathing-circle ' + phase.cls;
+  circle.textContent = phase.label;
+  if (phase.cls === 'expand') label.textContent = `Round ${breathCount + 1} of 5`;
+  breathInterval = setTimeout(() => {
+    breathPhase = (breathPhase + 1) % breathPhases.length;
+    if (breathPhase === 0) {
+      breathCount++;
+      if (breathCount >= 5) { stopBreathing(); return; }
+    }
+    runBreath();
+  }, phase.dur);
+}
+function startBreathing() {
+  breathPhase = 0; breathCount = 0;
+  document.getElementById('breath-start').style.display = 'none';
+  document.getElementById('breath-stop').style.display = 'inline-block';
+  runBreath();
+}
+function stopBreathing() {
+  if (breathInterval) { clearTimeout(breathInterval); breathInterval = null; }
+  const circle = document.getElementById('breath-circle');
+  const label = document.getElementById('breath-label');
+  const startBtn = document.getElementById('breath-start');
+  const stopBtn = document.getElementById('breath-stop');
+  if (circle) { circle.className = 'breathing-circle'; circle.textContent = 'Ready'; }
+  if (label) label.textContent = 'Tap Start when ready';
+  if (startBtn) startBtn.style.display = 'inline-block';
+  if (stopBtn) stopBtn.style.display = 'none';
+}
+
+// PICTURE QUIZ
+const pictures = [
+  { emoji: '🐘', answer: 'ELEPHANT', hint: 'The biggest land animal' },
+  { emoji: '🍍', answer: 'PINEAPPLE', hint: 'A tropical fruit with a spiky crown' },
+  { emoji: '🦋', answer: 'BUTTERFLY', hint: 'It starts as a caterpillar' },
+  { emoji: '🏔️', answer: 'MOUNTAIN', hint: 'Very tall, covered in clouds' },
+  { emoji: '🐬', answer: 'DOLPHIN', hint: 'Smart ocean animal that loves to jump' },
+  { emoji: '🌺', answer: 'FLOWER', hint: 'Beautiful and fragrant' },
+  { emoji: '🍌', answer: 'BANANA', hint: 'Monkeys love this yellow fruit' },
+  { emoji: '🦁', answer: 'LION', hint: 'King of the jungle' },
+];
+let picIdx = 0, picRevealed = false;
+function nextPic() {
+  picIdx = (picIdx + 1) % pictures.length;
+  picRevealed = false;
+  renderPic();
+}
+function revealPic() {
+  picRevealed = true;
+  renderPic();
+}
+function renderPic() {
+  const p = pictures[picIdx];
+  document.getElementById('pic-emoji').textContent = p.emoji;
+  document.getElementById('pic-hint').textContent = p.hint;
+  const ans = document.getElementById('pic-answer');
+  const revBtn = document.getElementById('pic-reveal');
+  if (picRevealed) {
+    ans.textContent = p.answer;
+    ans.style.display = 'block';
+    revBtn.style.display = 'none';
+  } else {
+    ans.style.display = 'none';
+    revBtn.style.display = 'inline-block';
+  }
+}
+
+// BINGO
+let bingoCard = [];
+let bingoMarked = new Set();
+function generateBingo() {
+  bingoCard = [];
+  bingoMarked = new Set();
+  const cols = [
+    [1,15],[16,30],[31,45],[46,60],[61,75]
+  ];
+  for (let col = 0; col < 5; col++) {
+    const [min, max] = cols[col];
+    const nums = [];
+    while (nums.length < 5) {
+      const n = Math.floor(Math.random() * (max - min + 1)) + min;
+      if (!nums.includes(n)) nums.push(n);
+    }
+    for (let row = 0; row < 5; row++) {
+      if (!bingoCard[row]) bingoCard[row] = [];
+      bingoCard[row][col] = nums[row];
+    }
+  }
+  bingoCard[2][2] = 'FREE';
+  bingoMarked.add('2-2');
+  renderBingo();
+}
+function markBingo(r, c) {
+  const key = r + '-' + c;
+  if (bingoMarked.has(key)) bingoMarked.delete(key);
+  else bingoMarked.add(key);
+  renderBingo();
+  checkBingo();
+}
+function checkBingo() {
+  // rows
+  for (let r = 0; r < 5; r++) {
+    if ([0,1,2,3,4].every(c => bingoMarked.has(r+'-'+c))) { showBingoWin(); return; }
+  }
+  // cols
+  for (let c = 0; c < 5; c++) {
+    if ([0,1,2,3,4].every(r => bingoMarked.has(r+'-'+c))) { showBingoWin(); return; }
+  }
+  // diagonals
+  if ([0,1,2,3,4].every(i => bingoMarked.has(i+'-'+i))) { showBingoWin(); return; }
+  if ([0,1,2,3,4].every(i => bingoMarked.has(i+'-'+(4-i)))) { showBingoWin(); return; }
+  document.getElementById('bingo-win').classList.remove('show');
+}
+function showBingoWin() {
+  document.getElementById('bingo-win').classList.add('show');
+}
+function renderBingo() {
+  const grid = document.getElementById('bingo-grid-cells');
+  if (!grid) return;
+  grid.innerHTML = '';
+  for (let r = 0; r < 5; r++) {
+    for (let c = 0; c < 5; c++) {
+      const val = bingoCard[r][c];
+      const key = r + '-' + c;
+      const cell = document.createElement('div');
+      cell.className = 'bingo-cell' + (val === 'FREE' ? ' free' : '') + (bingoMarked.has(key) ? ' marked' : '');
+      cell.textContent = val;
+      cell.onclick = () => markBingo(r, c);
+      grid.appendChild(cell);
+    }
+  }
+}
+
+// OPEN ACTIVITY
+function openActivity(type) {
+  const overlay = document.getElementById('modal-overlay');
+  const body = document.getElementById('modal-body');
+  overlay.classList.add('open');
+
+  if (type === 'storytelling') {
+    const s = stories[storyIdx];
+    body.innerHTML = `
+      <div class="modal-title">💬 Story Time</div>
+      <div class="modal-sub">Caregiver reads the question aloud to Mommy</div>
+      <div class="story-card">
+        <div class="story-question" id="story-q">${s.q}</div>
+        <div class="story-hint" id="story-hint">💡 ${s.hint}</div>
+      </div>
+      <button class="next-btn" onclick="nextStory()">Next Question ›</button>
+      <div class="timer-bar" style="margin-top:16px">
+        <div class="timer-display" id="t1">10:00</div>
+        <div class="timer-label">Activity timer</div>
+        <button class="timer-btn" id="tb1" onclick="startTimer(600,'tb1','t1','rose')">Start Timer</button>
+      </div>`;
+  }
+
+  else if (type === 'news') {
+    renderNews();
+    body.innerHTML = `
+      <div class="modal-title">🌍 Good News</div>
+      <div class="modal-sub">Read one story at a time — no politics, only good news</div>
+      <div class="news-item">
+        <div class="news-tag" id="news-tag"></div>
+        <div class="news-headline" id="news-headline"></div>
+        <div class="news-body" id="news-body"></div>
+      </div>
+      <button class="next-btn green" onclick="nextNews()">Next Story ›</button>`;
+    renderNews();
+  }
+
+  else if (type === 'breathing') {
+    body.innerHTML = `
+      <div class="modal-title">🌬️ Breathing Exercise</div>
+      <div class="modal-sub">5 gentle rounds — good for Mommy's lungs</div>
+      <div class="breathing-circle-wrap">
+        <div class="breathing-circle" id="breath-circle">Ready</div>
+        <div class="breathing-label" id="breath-label">Tap Start when ready</div>
+        <div style="margin-top:16px; display:flex; gap:10px;">
+          <button class="timer-btn green" id="breath-start" onclick="startBreathing()">Start</button>
+          <button class="timer-btn" id="breath-stop" style="display:none;background:var(--muted)" onclick="stopBreathing()">Stop</button>
+        </div>
+      </div>
+      <div style="background:var(--green-light);border-radius:12px;padding:14px;font-size:13px;color:var(--green);margin-top:8px;">
+        <strong>How it works:</strong> Breathe in for 4 seconds → Hold for 3 → Breathe out for 4 → Rest. Repeat 5 times.
+      </div>`;
+  }
+
+  else if (type === 'crossword') {
+    body.innerHTML = `
+      <div class="modal-title">🧩 Crossword</div>
+      <div class="modal-sub">Easy English puzzle — work on it together!</div>
+      <div style="background:var(--cream);border-radius:12px;padding:14px;margin-bottom:12px;">
+        <div style="font-weight:600;margin-bottom:8px;font-size:14px;">Today's Mini Crossword</div>
+        <div class="cw-clues">
+          <div class="clue-group">
+            <div class="clue-group-title">Across</div>
+            <div class="clue-item">1. A dog's happy movement (4)</div>
+            <div class="clue-item">2. The color of the sky (4)</div>
+            <div class="clue-item">3. Opposite of cold (3)</div>
+          </div>
+          <div class="clue-group">
+            <div class="clue-group-title">Down</div>
+            <div class="clue-item">1. You use this to see (4)</div>
+            <div class="clue-item">2. Baby's toy that bounces (4)</div>
+          </div>
+        </div>
+        <div style="margin-top:12px;font-size:12px;color:var(--muted);">Answers: WAGS · BLUE · HOT · EYES · BALL</div>
+      </div>
+      <a href="https://www.aarp.org/games/easy-crossword/" target="_blank" class="next-btn" style="text-decoration:none;display:block;text-align:center;">Open Full Crossword Online ›</a>
+      <div class="timer-bar" style="margin-top:12px">
+        <div class="timer-display" id="t3">10:00</div>
+        <div class="timer-label">Activity timer</div>
+        <button class="timer-btn gold" id="tb3" onclick="startTimer(600,'tb3','t3','gold')">Start Timer</button>
+      </div>`;
+  }
+
+  else if (type === 'bingo') {
+    generateBingo();
+    body.innerHTML = `
+      <div class="modal-title">🎱 Bingo!</div>
+      <div class="modal-sub">Tap each number when it's called. Get 5 in a row to win!</div>
+      <div class="bingo-grid">
+        <div class="bingo-header-cell">B</div>
+        <div class="bingo-header-cell">I</div>
+        <div class="bingo-header-cell">N</div>
+        <div class="bingo-header-cell">G</div>
+        <div class="bingo-header-cell">O</div>
+        <div id="bingo-grid-cells" style="display:contents"></div>
+      </div>
+      <div class="bingo-win" id="bingo-win">
+        <div class="bingo-win-text">🎉 BINGO! Mommy wins!</div>
+      </div>
+      <button class="next-btn" style="margin-top:12px" onclick="generateBingo();document.getElementById('bingo-win').classList.remove('show')">New Card</button>
+      <a href="https://www.youtube.com/results?search_query=bingo+number+caller" target="_blank" class="next-btn green" style="text-decoration:none;display:block;text-align:center;margin-top:8px;">Open Bingo Caller on YouTube ›</a>`;
+    renderBingo();
+  }
+
+  else if (type === 'karaoke') {
+    body.innerHTML = `
+      <div class="modal-title">🎤 Karaoke Time!</div>
+      <div class="modal-sub">Pick a song and sing! Great exercise for Mommy's lungs 🌬️</div>
+      <a href="https://www.youtube.com/results?search_query=Dahil+sa+iyo+karaoke" target="_blank" class="song-list-item">
+        <span class="song-icon">🎵</span>
+        <div class="song-info"><div class="song-title">Dahil Sa Iyo</div><div class="song-artist">Classic OPM</div></div>
+        <span class="song-arrow">›</span>
+      </a>
+      <a href="https://www.youtube.com/results?search_query=Bayan+ko+karaoke" target="_blank" class="song-list-item">
+        <span class="song-icon">🎵</span>
+        <div class="song-info"><div class="song-title">Bayan Ko</div><div class="song-artist">Patriotic classic</div></div>
+        <span class="song-arrow">›</span>
+      </a>
+      <a href="https://www.youtube.com/results?search_query=Anak+Freddie+Aguilar+karaoke" target="_blank" class="song-list-item">
+        <span class="song-icon">🎵</span>
+        <div class="song-info"><div class="song-title">Anak</div><div class="song-artist">Freddie Aguilar</div></div>
+        <span class="song-arrow">›</span>
+      </a>
+      <a href="https://www.youtube.com/results?search_query=Ikaw+ang+lahat+sa+akin+karaoke" target="_blank" class="song-list-item">
+        <span class="song-icon">🎵</span>
+        <div class="song-info"><div class="song-title">Ikaw Ang Lahat Sa Akin</div><div class="song-artist">OPM ballad</div></div>
+        <span class="song-arrow">›</span>
+      </a>
+      <a href="https://www.youtube.com/results?search_query=opm+karaoke+with+lyrics+easy" target="_blank" class="song-list-item">
+        <span class="song-icon">🎶</span>
+        <div class="song-info"><div class="song-title">More OPM Karaoke Songs</div><div class="song-artist">Full playlist on YouTube</div></div>
+        <span class="song-arrow">›</span>
+      </a>
+      <div class="timer-bar" style="margin-top:12px">
+        <div class="timer-display" id="t5">10:00</div>
+        <div class="timer-label">Singing session timer</div>
+        <button class="timer-btn green" id="tb5" onclick="startTimer(600,'tb5','t5','green')">Start Timer</button>
+      </div>`;
+  }
+
+  else if (type === 'picture') {
+    picIdx = 0; picRevealed = false;
+    body.innerHTML = `
+      <div class="modal-title">🖼️ Picture Quiz</div>
+      <div class="modal-sub">Look at the picture — what is it?</div>
+      <div class="story-card" style="padding:30px 20px;">
+        <div id="pic-emoji" style="font-size:80px;margin-bottom:12px;"></div>
+        <div class="story-hint" id="pic-hint" style="margin-bottom:12px;"></div>
+        <div id="pic-answer" style="font-family:'Lora',serif;font-size:28px;font-weight:700;color:var(--green);display:none;"></div>
+        <button class="next-btn green" id="pic-reveal" onclick="revealPic()" style="display:inline-block;width:auto;padding:10px 28px;">Reveal Answer</button>
+      </div>
+      <button class="next-btn" onclick="nextPic()">Next Picture ›</button>`;
+    renderPic();
+  }
+
+  else if (type === 'prayer') {
+    body.innerHTML = `
+      <div class="modal-title">🙏 Prayer Time</div>
+      <div class="modal-sub">A quiet moment of faith and gratitude</div>
+      <div class="activity-step gold">
+        <span class="step-num gold">1.</span> Light a candle or play soft music if you like.
+      </div>
+      <div class="activity-step gold">
+        <span class="step-num gold">2.</span> Begin with the Sign of the Cross together.
+      </div>
+      <div class="activity-step gold">
+        <span class="step-num gold">3.</span> Say the Our Father slowly — pause after each line.
+      </div>
+      <div class="activity-step gold">
+        <span class="step-num gold">4.</span> Ask Mommy: <em>"Is there anything or anyone you want to pray for today?"</em>
+      </div>
+      <div class="activity-step gold">
+        <span class="step-num gold">5.</span> End with a Hail Mary and a moment of quiet.
+      </div>
+      <a href="https://www.youtube.com/results?search_query=tagalog+rosary+prayer" target="_blank" class="next-btn" style="text-decoration:none;display:block;text-align:center;margin-top:16px;background:var(--gold)">Rosary on YouTube ›</a>
+      <div class="timer-bar" style="margin-top:12px">
+        <div class="timer-display" id="t7">10:00</div>
+        <div class="timer-label">Prayer session</div>
+        <button class="timer-btn gold" id="tb7" onclick="startTimer(600,'tb7','t7','gold')">Start Timer</button>
+      </div>`;
+  }
+}
+</script>
+</body>
+</html>
